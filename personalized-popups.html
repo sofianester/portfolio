@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AI-personalized app popups: case study | Sofiane Benslimane</title>
+    <meta name="description" content="Case study: 20 AI-generated promo popups matched to 4 traveler types and 5 travel styles in the Agoda app, built with an automated image pipeline. +5% activations over a 3-month test.">
+    <meta name="author" content="Sofiane Benslimane">
+    <meta name="theme-color" content="#0f0e0f" id="theme-color">
+
+    <meta property="og:site_name" content="Sofiane Benslimane">
+    <meta property="og:title" content="AI-personalized app popups: case study | Sofiane Benslimane">
+    <meta property="og:description" content="20 AI-generated popups for 4 traveler types and 5 travel styles. +5% activations.">
+    <meta property="og:image" content="https://sofianester.github.io/portfolio/images/img-case-popups.jpg">
+    <meta property="og:url" content="https://sofianester.github.io/portfolio/personalized-popups.html">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@600&display=swap" rel="stylesheet">
+    <link href="css/fontawesome-all.css" rel="stylesheet">
+    <link href="css/site.css" rel="stylesheet">
+    <link href="css/case-study.css" rel="stylesheet">
+    <link rel="icon" href="images/favicon.png">
+    <script>
+        (function () {
+            var d = document.documentElement, t = null;
+            d.classList.add('js');
+            try { t = localStorage.getItem('theme'); } catch (e) {}
+            if (t !== 'light' && t !== 'dark') t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+            d.setAttribute('data-theme', t);
+        })();
+    </script>
+    <!-- Google Analytics 4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-P4QT49KC50"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-P4QT49KC50');
+        document.addEventListener('click', function (e) {
+            var a = e.target.closest && e.target.closest('a[href]');
+            if (!a) return;
+            var href = a.getAttribute('href'), name = null;
+            if (href.indexOf('drive.google.com') !== -1) name = 'resume_click';
+            else if (href.indexOf('figma.com') !== -1) name = 'case_study_figma_click';
+            else if (href.indexOf('linkedin.com') !== -1) name = 'linkedin_click';
+            else if (href.indexOf('mailto:') === 0) name = 'email_click';
+            if (name) gtag('event', name, { case_study: 'personalized-popups' });
+        });
+    </script>
+</head>
+<body>
+    <div class="scroll-progress" aria-hidden="true"></div>
+
+    <nav class="nav" aria-label="Main">
+        <a class="nav-mark" href="index.html" aria-label="Home">SB<span>.</span></a>
+        <div class="nav-links">
+            <a href="index.html#case-studies" class="active" aria-current="page">Case studies</a>
+            <a href="index.html#work">Work</a>
+            <a href="index.html#experience">Experience</a>
+            <a href="index.html#toolkit">Toolkit</a>
+            <a href="index.html#contact">Contact</a>
+        </div>
+        <div class="nav-right">
+            <div class="theme-toggle" role="group" aria-label="Colour theme">
+                <button type="button" data-set-theme="light" aria-label="Light mode" aria-pressed="false">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+                </button>
+                <button type="button" data-set-theme="dark" aria-label="Dark mode" aria-pressed="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
+                </button>
+            </div>
+            <a class="nav-cta" href="https://drive.google.com/drive/folders/10J15_QK1muaCdRd8IGOC7ENUlT-Y8qq2?usp=sharing" target="_blank" rel="noopener noreferrer">Resume <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+        </div>
+    </nav>
+
+    <main class="cs">
+        <a class="cs-back" href="index.html"><i class="fas fa-arrow-left" aria-hidden="true"></i> Back to home</a>
+
+        <h1>AI-personalized app popups</h1>
+
+        <h2>Role summary</h2>
+        <div class="cs-summary">
+            <p><b>Role:</b> Lead Designer, end to end</p>
+            <p><b>Timeline:</b> Early 2025, with a 3-month test</p>
+            <p><b>Platform:</b> Agoda iOS app, in-app promo popup</p>
+            <p><b>Scope:</b> Concept, prompt system, automated AI image pipeline, 3D icons, popup design and dev specs</p>
+            <p><b>Tools:</b> Figma, Google Sheets, Make.com, Veo 3 API, Google Drive</p>
+        </div>
+
+        <h2>Project summary</h2>
+        <p>Every Agoda app user used to see the same promo popup, whether they were a backpacker travelling alone or a family of five. I replaced it with 20 popups matched to who the traveler is and how they like to travel: 4 traveler types × 5 travel styles.</p>
+        <p>To make 20 consistent images without a photo shoot, I built a prompt system and an automated pipeline that generates, checks, names and stores every image. <b>Over a 3-month test on iOS, the personalized popups lifted activations by 5% compared with the generic popup, and the project was adopted.</b></p>
+
+        <figure class="wide">
+            <img src="images/personalized-popups/adventure-row.jpg" width="1600" height="325" decoding="async" alt="Eight popup designs for the Adventure travel style, two for each traveler type: a solo hiker, a couple trekking, a family hiking and a group of friends rafting.">
+            <figcaption>The Adventure style for each traveler type: solo, couple, family and group.</figcaption>
+        </figure>
+
+        <hr>
+
+        <h2>The challenge</h2>
+        <p class="cs-lead">Make a promo popup feel personal to each traveler, at a scale a design team can actually produce.</p>
+        <p>The offer in the popup was good, but the creative spoke to nobody in particular, so it was easy to dismiss. Agoda already knew each user's travel style and party size from a survey, but turning that into tailored creative meant many more images than a team could shoot or illustrate by hand.</p>
+        <p>The images also had to work as one campaign: the same framing, the same space for the icon and copy, and no AI mistakes in front of millions of users.</p>
+
+        <hr>
+
+        <h2>Built on a popup system</h2>
+        <p>Personalization was only practical because the popups were already a system. Before this project, I redesigned Agoda's in-app popups around reusable parts:</p>
+        <ul>
+            <li><b>Three layouts:</b> a centered floating popup, a full-screen popup, and a full-image popup with the copy built in</li>
+            <li><b>Separate layers:</b> a transparent PNG image over a CSS background, so one artwork works on any colour</li>
+            <li><b>CMS-driven copy and button,</b> so marketing can launch campaigns without design or dev work</li>
+            <li><b>A fixed type scale and colour pairs,</b> annotated for developers</li>
+        </ul>
+        <p>Because the image, copy and button were already separate slots, 20 personalized images needed no new layout work.</p>
+        <figure class="wide">
+            <img src="images/personalized-popups/popup-system.jpg" width="1400" height="938" loading="lazy" decoding="async" alt="Popup system specs in Figma: three layouts (centered, full screen and full image) with annotated layers, type sizes and campaign variants.">
+            <figcaption>The popup system: three layouts with annotated layers, type sizes and campaign variants.</figcaption>
+        </figure>
+
+        <hr>
+
+        <h2>4 traveler types × 5 travel styles</h2>
+        <p>Each user gets the popup that matches their party size and their travel style:</p>
+        <ul>
+            <li><b>Traveler types:</b> solo, couple, family and group</li>
+            <li><b>Travel styles:</b> adventure, shopping, foodie, relaxation and cultural</li>
+        </ul>
+        <p>The offer and copy stay the same in every version. Only the image and the icon change, so each traveler sees people like them doing what they enjoy.</p>
+        <figure class="wide">
+            <img src="images/personalized-popups/all-20-variants.jpg" width="1400" height="1480" loading="lazy" decoding="async" alt="All 20 popup variants in a grid: columns for solo, couple, family and group travelers, rows for adventure, shopping, foodie, relaxation and cultural, each shown in the floating and full-screen layouts.">
+            <figcaption>All 20 variants, each in the floating popup (left) and the full-screen layout (right). <a class="cs-link" href="https://www.figma.com/design/ds9gCRlQwF9NuN6ZoB7Jbi/Projects---Sofiane?node-id=1-129795" target="_blank" rel="noopener noreferrer">See the full board in Figma</a>.</figcaption>
+        </figure>
+        <p>Each traveler type also has its own 3D icon at the top of the popup, so the type reads at a glance, even before the photo does.</p>
+        <figure>
+            <img src="images/personalized-popups/icons.jpg" width="810" height="225" loading="lazy" decoding="async" alt="Four 3D icons: a suitcase and camera with a discount badge, a hotel with stars and a discount badge, a wallet with cash and a discount badge, and a hotel building with coins and a discount badge.">
+            <figcaption>One icon for each traveler type.</figcaption>
+        </figure>
+
+        <hr>
+
+        <h2>A prompt system, not one-off prompts</h2>
+        <p>Twenty images only look like one campaign if every prompt follows the same structure. I wrote fill-in-the-blank formulas, so each new variant changes the variables and nothing else.</p>
+
+        <h3>Image formula</h3>
+        <p class="cs-formula">A vertical portrait photograph (9:16 aspect ratio) of <b>[persona/traveler type]</b> in the middle-center area, filling two-thirds of the lower frame, facing the camera, <b>[activity/scene]</b>. Leave the upper section clear for icon placement. Background: <b>[environment details, mood]</b>.</p>
+        <p>The fixed parts do the layout work: 9:16 fits the popup, the people sit in the lower two-thirds so faces stay clear of the copy, and the empty top leaves room for the icon.</p>
+
+        <h3>People formula</h3>
+        <p>A second formula decides who appears in each scene: people of different ethnicities and a range of ages, with a party that matches the traveler type. Agoda's users are global, and the images needed to show that.</p>
+
+        <h3>Icon formula</h3>
+        <p class="cs-formula"><b>[primary object]</b> + <b>[secondary object]</b> + <b>[interaction/arrangement]</b>, conveying <b>[core concept]</b>. Include or exclude <b>[specific elements]</b>. Takeaway: <b>[emotional or conceptual message]</b>. Color: <b>[palette]</b>. Style: <b>[rendering style]</b>.</p>
+
+        <figure>
+            <img src="images/personalized-popups/solo-adventure-layouts.jpg" width="550" height="510" loading="lazy" decoding="async" alt="The solo adventure popup in two layouts: a floating popup over the Agoda home screen, and a full-screen version. Both show a hiker on a mountain trail with a suitcase icon and a Claim button.">
+            <figcaption>One result, two layouts: the floating popup that was tested, and the full-screen version.</figcaption>
+        </figure>
+
+        <hr>
+
+        <h2>An automated image pipeline</h2>
+        <p>The formulas didn't live in a chat window. I built a no-code pipeline that turns a spreadsheet of prompts into checked, named and stored images:</p>
+        <figure class="wide">
+            <img src="images/personalized-popups/image-pipeline.jpg" width="1344" height="530" loading="lazy" decoding="async" alt="Pipeline diagram: Google Sheet prompt inputs go to Make.com and the Veo 3 API, then a QA check with a 98% accuracy bar. Images under 98% are flagged in the Sheet. Every image is then named by type, vibe and image ID and stored in Google Drive.">
+            <figcaption>From a row in a spreadsheet to a checked, named image in Drive.</figcaption>
+        </figure>
+        <ol>
+            <li><b>Google Sheet:</b> holds the prompt inputs, built from the formulas</li>
+            <li><b>Make.com:</b> sends each prompt to the Veo 3 API</li>
+            <li><b>QA check:</b> scores each image against a 98% accuracy bar for common AI mistakes, like hands and generation artifacts</li>
+            <li><b>Flag:</b> any image under 98% is flagged back in the Sheet, next to its prompt</li>
+            <li><b>Naming:</b> each file is named <i>TravelerType-Vibe-ImageID</i>, so every image traces back to its segment and its prompt</li>
+            <li><b>Google Drive:</b> stores the images, ready to go into the popup</li>
+        </ol>
+        <p>The QA step was the guardrail I cared about most. AI-generated people put in front of real customers can't have six fingers, and checking it automatically meant problems showed up in the Sheet instead of in the app.</p>
+
+        <hr>
+
+        <h2>The test</h2>
+        <ul>
+            <li><b>Control:</b> the existing generic promo popup</li>
+            <li><b>Variant:</b> the personalized popup, matched to each user's traveler type and travel style</li>
+            <li><b>Where:</b> the Agoda iOS app</li>
+            <li><b>How long:</b> 3 months</li>
+        </ul>
+        <p>Only the floating popup went into the test. I also designed the full-screen version, but it needed more dev work, so it stayed a preview. Testing the cheaper layout first got us a result without waiting on engineering.</p>
+
+        <hr>
+
+        <h2>Result</h2>
+        <p class="cs-result">+5% activations compared with the generic popup</p>
+        <p class="cs-note">Measured over a 3-month test in the Agoda iOS app. The project was adopted after the test.</p>
+
+        <h2>What I learned</h2>
+        <p>AI made 20 variants cheap, but the system around it is what made them usable. The popup system gave every image a fixed slot, the formulas kept all 20 looking like one campaign, and the pipeline caught mistakes before anyone else saw them.</p>
+        <p>If I did it again, I'd look at the results for each of the 20 segments, to see which ones drive the lift, and then test the full-screen layout, which gives the image much more room.</p>
+
+        <div class="cs-cta">
+            <h2>Want to build something together?</h2>
+            <a class="btn btn-grad magnetic" href="mailto:sofianester@gmail.com">Say hello <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+        </div>
+    </main>
+
+    <footer class="cs footer" style="padding:0">
+        <span>© <span id="year">2026</span> Sofiane Benslimane</span>
+        <span>Designed &amp; built by me in Bangkok.</span>
+    </footer>
+
+    <script src="js/site.js" defer></script>
+</body>
+</html>
