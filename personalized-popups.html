@@ -86,7 +86,7 @@
             <p><b>Timeline:</b> Early 2025, with a 3-month test</p>
             <p><b>Platform:</b> Agoda iOS app, in-app promo popup</p>
             <p><b>Scope:</b> Concept, prompt system, automated AI image pipeline, 3D icons, popup design and dev specs</p>
-            <p><b>Tools:</b> Figma, Google Sheets, Make.com, Veo 3 API, Google Drive</p>
+            <p><b>Tools:</b> Figma, Google Sheets, Make.com, Imagen 3 API, ChatGPT API, Google Drive</p>
         </div>
 
         <h2>Project summary</h2>
@@ -161,14 +161,14 @@
         <h2>An automated image pipeline</h2>
         <p>The formulas didn't live in a chat window. I built a no-code pipeline that turns a spreadsheet of prompts into checked, named and stored images:</p>
         <figure class="wide">
-            <img src="images/personalized-popups/image-pipeline.jpg" width="1344" height="530" loading="lazy" decoding="async" alt="Pipeline diagram: Google Sheet prompt inputs go to Make.com and the Veo 3 API, then a QA check with a 98% accuracy bar. Images under 98% are flagged in the Sheet. Every image is then named by type, vibe and image ID and stored in Google Drive.">
+            <img src="images/personalized-popups/image-pipeline.jpg" width="1344" height="530" loading="lazy" decoding="async" alt="Pipeline diagram: Google Sheet prompt inputs go to Make.com and the Imagen 3 API, then a QA check by the ChatGPT API with a 98% accuracy bar. Images under 98% are flagged in the Sheet. Every image is then named by type, vibe and image ID and stored in Google Drive.">
             <figcaption>From a row in a spreadsheet to a checked, named image in Drive.</figcaption>
         </figure>
         <ol>
             <li><b>Google Sheet:</b> holds the prompt inputs, built from the formulas</li>
-            <li><b>Make.com:</b> sends each prompt to the Veo 3 API</li>
-            <li><b>QA check:</b> scores each image against a 98% accuracy bar for common AI mistakes, like hands and generation artifacts</li>
-            <li><b>Flag:</b> any image under 98% is flagged back in the Sheet, next to its prompt</li>
+            <li><b>Make.com:</b> sends each prompt to the Imagen 3 API</li>
+            <li><b>QA check:</b> the ChatGPT API reviews each generated image and scores its accuracy against a 98% bar, looking for anomalies like wrong hands and generation artifacts</li>
+            <li><b>Flag:</b> any image under 98%, or with an anomaly, is flagged back in the Sheet, next to its prompt</li>
             <li><b>Naming:</b> each file is named <i>TravelerType-Vibe-ImageID</i>, so every image traces back to its segment and its prompt</li>
             <li><b>Google Drive:</b> stores the images, ready to go into the popup</li>
         </ol>
