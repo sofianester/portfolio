@@ -84,3 +84,13 @@
 @media (max-width: 600px) { .cs-trio { gap: 8px; } .cs-trio img { border-radius: 10px; } }
 .cs-formula { margin: 14px 0 0; padding: 16px 18px; border: 1px solid var(--line); border-left: 3px solid var(--line-2); border-radius: 10px; background: var(--surface); font-size: .95rem; line-height: 1.65; color: var(--text); }
 .cs-formula b { font-weight: 600; }
+
+/* Next case study link */
+.cs-next { display: flex; flex-direction: column; gap: 6px; margin-top: 72px; padding: 28px 30px; border: 1px solid var(--line); border-radius: var(--radius, 16px); background: var(--surface); transition: border-color .3s; }
+.cs-next:hover { border-color: var(--line-2); }
+.cs-next-label { font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.cs-next-label i { margin-left: 6px; transition: transform .25s; }
+.cs-next:hover .cs-next-label i { transform: translateX(4px); }
+.cs-next-title { font: 600 clamp(1.4rem, 3vw, 2rem)/1.15 var(--display); letter-spacing: -0.02em; color: var(--text); }
+.cs-next-desc { color: var(--muted); }
+.cs-next + .cs-cta { margin-top: 56px; }

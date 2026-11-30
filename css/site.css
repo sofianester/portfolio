@@ -798,3 +798,23 @@ body::before { display: none; }
 /* Case studies: two cards, half width each */
 #case-studies .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (max-width: 600px) { #case-studies .project-grid { grid-template-columns: 1fr; } }
+
+/* Availability line in the hero */
+.hero-avail { margin: 6px 0 0; font-size: .9rem; color: var(--text-2); font-weight: 600; }
+
+/* Selected work: company, role and years */
+.project-card .project-meta { margin-bottom: 4px; font-size: .82rem; font-weight: 600; letter-spacing: .02em; color: var(--text-2); }
+
+/* Websites list: company and what I did */
+.site-main { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.site-tag { color: var(--muted); font-size: .88rem; font-weight: 600; }
+
+/* Skills & toolkit section */
+#toolkit .skill-groups { margin-bottom: 40px; }
+
+/* Traveloti: beta badge, link and screenshot */
+.tl-badge { display: inline-block; margin-left: 8px; padding: 2px 9px; border: 1px solid var(--line-2); border-radius: 999px; font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--text); vertical-align: middle; }
+.tl-link { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+.tl-shot { margin: 18px 0 0; }
+.tl-shot img { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); }
+.tl-shot figcaption { margin-top: 8px; font-size: .82rem; color: var(--muted); }
