@@ -815,3 +815,16 @@ body::before { display: none; }
 .tl-shot { margin: 18px 0 0; }
 .tl-shot img { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); }
 .tl-shot figcaption { margin-top: 8px; font-size: .82rem; color: var(--muted); }
+
+/* Hero greeting: winking smile */
+.hero-title .smile { display: inline-block; width: .82em; height: .82em; margin-left: .22em; vertical-align: -0.08em; overflow: visible; transform-origin: 50% 60%; }
+.hero-title .smile .eye-r { transform-box: fill-box; transform-origin: center; animation: smile-wink .55s ease-in-out 2s 1 both; }
+.hero-title .smile:hover { animation: smile-tilt .6s ease-in-out; }
+.hero-title .smile:hover .eye-r { animation: smile-wink-again .55s ease-in-out; }
+@keyframes smile-wink { 0%, 100% { transform: scaleY(1); } 45%, 60% { transform: scaleY(.12); } }
+@keyframes smile-wink-again { 0%, 100% { transform: scaleY(1); } 45%, 60% { transform: scaleY(.12); } }
+@keyframes smile-tilt { 0%, 100% { transform: rotate(0); } 35% { transform: rotate(-12deg); } 70% { transform: rotate(6deg); } }
+@media (prefers-reduced-motion: reduce) { .hero-title .smile, .hero-title .smile .eye-r { animation: none !important; } }
+.hero-title .line-thanks { font-size: .62em; letter-spacing: -0.025em; margin-top: .25em; }
+@media (max-width: 600px) { .hero-title .line-thanks { font-size: .74em; } }
+.hero-title .nowrap { white-space: nowrap; }
