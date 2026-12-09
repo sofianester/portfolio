@@ -6,18 +6,20 @@
 :root[data-theme="dark"] {
 	--violet: #8f75ff; --orange: #ff7a40; --mint: #1f4d38; --sun: #ffd23f; --lav: #3b3166;
 }
-/* Primary buttons: solid violet instead of the blue-violet-coral gradient */
-.btn-grad, .btn-grad:hover, .nav-cta, .nav-cta:hover { background: var(--violet) !important; color: #fff !important; }
+/* Primary buttons: solid ink (cream-on-ink flips in dark mode) instead of the gradient */
+.btn-grad, .btn-grad:hover, .nav-cta, .nav-cta:hover { background: var(--text) !important; color: var(--bg) !important; }
 /* Logo dot and small accents */
 .nav-mark span { color: var(--orange); }
 .tl-item::before, :root[data-theme="light"] .tl-item::before { background: var(--orange); border-color: var(--orange); }
 .tl-badge { background: var(--sun); color: #141414; border-color: transparent; }
 .contact-email:hover { color: var(--violet); }
 .scroll-progress { background: var(--violet); }
-/* Hero skill pills: pastel fills from the palette (same in light and dark) */
-.float-chip { border: 0 !important; color: #141414 !important; font-weight: 700; box-shadow: 0 2px 0 rgba(0, 0, 0, .08) !important; }
+/* Hero skill pills: tilted stickers (palette fills, ink outline, hard shadow) */
+.float-chip { border: 2px solid #141414 !important; border-radius: 10px !important; box-shadow: 3px 3px 0 #141414 !important; color: #141414 !important; font: 700 .92rem/1 var(--display); }
+:root[data-theme="dark"] .float-chip { border-color: #fff6e8 !important; box-shadow: 3px 3px 0 #fff6e8 !important; }
 .float-chip i { color: #141414 !important; }
-.chip-a { background: #c9f0dc !important; }
-.chip-b { background: #ffd23f !important; }
-.chip-c { background: #d9ccff !important; }
-.chip-d { background: #ff9a6b !important; }
+.chip-a { background: #c9f0dc !important; rotate: -6deg; }
+.chip-b { background: #ffd23f !important; rotate: 5deg; }
+.chip-c { background: #d9ccff !important; rotate: -4deg; }
+.chip-d { background: #ff9a6b !important; rotate: 6deg; }
+@media (max-width: 600px) { .chip-a, .chip-c { rotate: -3deg; } .chip-b, .chip-d { rotate: 3deg; } }
