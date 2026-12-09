@@ -12,7 +12,7 @@
 .tl-item::before, :root[data-theme="light"] .tl-item::before { background: var(--orange); border-color: var(--orange); }
 .tl-badge { background: var(--sun); color: #141414; border-color: transparent; }
 .contact-email:hover { color: var(--violet); }
-.scroll-progress { background: var(--violet); }
+.scroll-progress { background: var(--text); }
 /* Hero skill pills: tilted stickers (palette fills, ink outline, hard shadow) */
 .float-chip { border: 2px solid #141414 !important; border-radius: 10px !important; box-shadow: 3px 3px 0 #141414 !important; color: #141414 !important; font: 700 .92rem/1 var(--display); }
 :root[data-theme="dark"] .float-chip { border-color: #fff6e8 !important; box-shadow: 3px 3px 0 #fff6e8 !important; }
@@ -29,3 +29,11 @@
 #toolkit .skill-group:nth-child(2) .skill-pills li { background: #d9ccff; }
 #toolkit .skill-group:nth-child(3) .skill-pills li { background: #ffd23f; }
 #toolkit .skill-group:nth-child(4) .skill-pills li { background: #ff9a6b; }
+/* Hand-drawn line icons (inline SVG sprite) replace Font Awesome */
+.ico { display: inline-flex; width: 1.2em; height: 1.2em; vertical-align: -0.18em; font-style: normal; }
+.ico svg, .ico-svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+.theme-toggle .ico-svg { width: 18px; height: 18px; }
+.tool-icon .ico { width: 1.35em; height: 1.35em; }
+/* Pills: flat pastel fills (no outline, no hard shadow); hero stickers keep their tilt */
+.float-chip, :root[data-theme="dark"] .float-chip { border: 0 !important; box-shadow: none !important; }
+#toolkit .skill-pills li, :root[data-theme="dark"] #toolkit .skill-pills li { border: 0; box-shadow: none; }
