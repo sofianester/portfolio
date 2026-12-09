@@ -1,6 +1,5 @@
 /* Brand accent colours (palette from 31 Digital Agency). Page and card backgrounds stay as on the live site. */
 :root, :root[data-theme="light"] {
-	--text: #141414;
 	--violet: #7b5cff; --orange: #ff6b2c; --mint: #c9f0dc; --sun: #ffd23f; --lav: #d9ccff;
 }
 :root[data-theme="dark"] {
