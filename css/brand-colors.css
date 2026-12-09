@@ -22,3 +22,10 @@
 .chip-c { background: #d9ccff !important; rotate: -4deg; }
 .chip-d { background: #ff9a6b !important; rotate: 6deg; }
 @media (max-width: 600px) { .chip-a, .chip-c { rotate: -3deg; } .chip-b, .chip-d { rotate: 3deg; } }
+/* Skills & toolkit pills: sticker style, one pastel per group */
+#toolkit .skill-pills li { border: 2px solid #141414; color: #141414; font-weight: 700; box-shadow: 3px 3px 0 #141414; }
+:root[data-theme="dark"] #toolkit .skill-pills li { border-color: #fff6e8; box-shadow: 3px 3px 0 #fff6e8; }
+#toolkit .skill-group:nth-child(1) .skill-pills li { background: #c9f0dc; }
+#toolkit .skill-group:nth-child(2) .skill-pills li { background: #d9ccff; }
+#toolkit .skill-group:nth-child(3) .skill-pills li { background: #ffd23f; }
+#toolkit .skill-group:nth-child(4) .skill-pills li { background: #ff9a6b; }
