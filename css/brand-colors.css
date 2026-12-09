@@ -37,3 +37,10 @@
 /* Pills: flat pastel fills (no outline, no hard shadow); hero stickers keep their tilt */
 .float-chip, :root[data-theme="dark"] .float-chip { border: 0 !important; box-shadow: none !important; }
 #toolkit .skill-pills li, :root[data-theme="dark"] #toolkit .skill-pills li { border: 0; box-shadow: none; }
+/* Light mode: 31 Digital cream page, cards a lighter cream tone */
+:root[data-theme="light"] {
+	--bg: #fff6e8; --bg-2: #fff0da; --surface: #fffbf4; --surface-2: #fff8ee; --chip: #fffbf4;
+	--line: #eadfcd; --line-2: #dccdb5;
+	--glass: rgba(255, 246, 232, .88); --glass-strong: rgba(255, 246, 232, .96);
+}
+:root[data-theme="light"] .project-img { background: var(--surface-2); }
