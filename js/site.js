@@ -15,7 +15,7 @@
 	function paintTheme(t) {
 		root.setAttribute('data-theme', t);
 		themeBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-set-theme') === t)); });
-		if (metaTheme) metaTheme.setAttribute('content', t === 'light' ? '#ece6e8' : '#0f0e0f');
+		if (metaTheme) metaTheme.setAttribute('content', t === 'light' ? '#f3f0e9' : '#0f0e0f');
 	}
 	paintTheme(root.getAttribute('data-theme') === 'light' ? 'light' : 'dark');
 	themeBtns.forEach(function (btn) {
