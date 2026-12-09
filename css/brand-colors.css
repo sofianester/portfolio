@@ -1,0 +1,24 @@
+/* Brand colours only (palette from 31 Digital Agency). Layout and component styles are unchanged. */
+:root, :root[data-theme="light"] {
+	--bg: #fff6e8; --bg-2: #fff0da; --surface: #ffffff; --surface-2: #fffaf2;
+	--text: #141414; --text-2: #2e2b28; --muted: #6a645c;
+	--line: #eadfcd; --line-2: #dccdb5; --line-3: #141414;
+	--soft-2: rgba(20, 20, 20, .05);
+	--glass: rgba(255, 246, 232, .88); --glass-strong: rgba(255, 246, 232, .96); --chip: #ffffff;
+	--violet: #7b5cff; --orange: #ff6b2c; --mint: #c9f0dc; --sun: #ffd23f; --lav: #d9ccff;
+}
+:root[data-theme="dark"] {
+	--bg: #141414; --bg-2: #1b1b1b; --surface: #1f1e1d; --surface-2: #262523;
+	--text: #fff6e8; --text-2: #e9e0d2; --muted: #a99f90;
+	--line: rgba(255, 246, 232, .1); --line-2: rgba(255, 246, 232, .18); --line-3: rgba(255, 246, 232, .45);
+	--glass: rgba(20, 20, 20, .85); --glass-strong: rgba(20, 20, 20, .95); --chip: #1f1e1d;
+	--violet: #8f75ff; --orange: #ff7a40; --mint: #1f4d38; --sun: #ffd23f; --lav: #3b3166;
+}
+/* Primary buttons: solid violet instead of the blue-violet-coral gradient */
+.btn-grad, .btn-grad:hover, .nav-cta, .nav-cta:hover { background: var(--violet) !important; color: #fff !important; }
+/* Logo dot and small accents */
+.nav-mark span { color: var(--orange); }
+.tl-item::before, :root[data-theme="light"] .tl-item::before { background: var(--orange); border-color: var(--orange); }
+.tl-badge { background: var(--sun); color: #141414; border-color: transparent; }
+.contact-email:hover { color: var(--violet); }
+.scroll-progress { background: var(--violet); }
