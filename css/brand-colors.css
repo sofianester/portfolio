@@ -22,3 +22,10 @@
 .tl-badge { background: var(--sun); color: #141414; border-color: transparent; }
 .contact-email:hover { color: var(--violet); }
 .scroll-progress { background: var(--violet); }
+/* Hero skill pills: pastel fills from the palette (same in light and dark) */
+.float-chip { border: 0 !important; color: #141414 !important; font-weight: 700; box-shadow: 0 2px 0 rgba(0, 0, 0, .08) !important; }
+.float-chip i { color: #141414 !important; }
+.chip-a { background: #c9f0dc !important; }
+.chip-b { background: #ffd23f !important; }
+.chip-c { background: #d9ccff !important; }
+.chip-d { background: #ff9a6b !important; }
