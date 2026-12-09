@@ -29,3 +29,7 @@
 .chip-b { background: #ffd23f !important; }
 .chip-c { background: #d9ccff !important; }
 .chip-d { background: #ff9a6b !important; }
+/* Cards: warm cream tint instead of white, so they sit on the cream page */
+:root, :root[data-theme="light"] { --surface: #fbecd5; --surface-2: #f6e2c4; --chip: #fbecd5; }
+:root[data-theme="dark"] { --surface: #201d1a; --surface-2: #2a2622; --chip: #201d1a; }
+.project-img { background: var(--surface-2); }
