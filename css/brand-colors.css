@@ -37,10 +37,10 @@
 /* Pills: flat pastel fills (no outline, no hard shadow); hero stickers keep their tilt */
 .float-chip, :root[data-theme="dark"] .float-chip { border: 0 !important; box-shadow: none !important; }
 #toolkit .skill-pills li, :root[data-theme="dark"] #toolkit .skill-pills li { border: 0; box-shadow: none; }
-/* Light mode: dirty off-white page, cards a lighter tone */
+/* Light mode: dirty off-white page, white cards and white menu bar */
 :root[data-theme="light"] {
-	--bg: #f3f0e9; --bg-2: #ece8df; --surface: #faf8f4; --surface-2: #f6f3ed; --chip: #faf8f4;
+	--bg: #f3f0e9; --bg-2: #ece8df; --surface: #ffffff; --surface-2: #f8f6f1; --chip: #ffffff;
 	--line: #e2ddd2; --line-2: #d3cdc0;
-	--glass: rgba(243, 240, 233, .88); --glass-strong: rgba(243, 240, 233, .96);
+	--glass: rgba(255, 255, 255, .92); --glass-strong: #ffffff;
 }
 :root[data-theme="light"] .project-img { background: var(--surface-2); }
