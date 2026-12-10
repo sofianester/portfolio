@@ -56,7 +56,8 @@
 /* Logo: monoline SB drawn by the orange dot (driven by js/site.js) */
 .nav-mark { display: inline-flex; align-items: center; line-height: 0; }
 .sb-logo { height: 1.3em; width: auto; overflow: visible; display: block; }
-.sb-logo path { fill: none; stroke: var(--text); stroke-width: 5.3; stroke-linecap: round; stroke-linejoin: round; }
+.sb-glyphs { fill: var(--text); }
+.sb-logo mask path { fill: none; stroke: #fff; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
 .sb-dot { fill: var(--orange); transform-box: fill-box; transform-origin: 50% 90%; }
 .nav-mark:hover .sb-logo:not(.is-drawing) .sb-dot { animation: dot-hop .7s ease-in-out; }
 @keyframes dot-hop {

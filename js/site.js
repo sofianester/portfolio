@@ -165,21 +165,24 @@
 	});
 })();
 
-/* Logo: the orange dot draws S, then B, then lands in its spot */
+/* Logo: the orange dot traces S, then B, revealing the Poppins letters, then lands as the full stop */
 (function () {
 	var svg = document.querySelector('.sb-logo');
 	if (!svg || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-	var s = svg.querySelector('.sb-s'), b = svg.querySelector('.sb-b'), dot = svg.querySelector('.sb-dot');
+	var s = svg.querySelector('.sb-s'), b = svg.querySelector('.sb-b'), dot = svg.querySelector('.sb-dot'), glyphs = svg.querySelector('.sb-glyphs');
 	var NS = 'http://www.w3.org/2000/svg';
-	var hop1 = ' C8 44 20 44 26 34', hop2 = ' C32 46 46 46 49.5 31';
-	var track = document.createElementNS(NS, 'path');
-	track.setAttribute('d', s.getAttribute('d') + hop1 + b.getAttribute('d').replace(/^M[\d.\s]+/, '') + hop2);
-	track.style.display = 'none';
-	svg.appendChild(track);
-	var seg = function (d) { var p = document.createElementNS(NS, 'path'); p.setAttribute('d', d); svg.appendChild(p); var l = p.getTotalLength(); svg.removeChild(p); return l; };
-	var Ls = s.getTotalLength(), Lb = b.getTotalLength(), Lh1 = seg('M2 29.5' + hop1);
+	var fx = +dot.getAttribute('cx'), fy = +dot.getAttribute('cy');
+	var Ls = s.getTotalLength(), Lb = b.getTotalLength();
+	var se = s.getPointAtLength(Ls), bs = b.getPointAtLength(0), be = b.getPointAtLength(Lb);
+	var hop1 = ' C' + (se.x + 6) + ' 44 ' + (bs.x - 6) + ' 44 ' + bs.x + ' ' + bs.y;
+	var hop2 = ' C' + (be.x + 6) + ' 45 ' + (fx - 4) + ' 45 ' + fx + ' ' + fy;
+	var mk = function (d) { var p = document.createElementNS(NS, 'path'); p.setAttribute('d', d); p.style.display = 'none'; svg.appendChild(p); return p; };
+	var track = mk(s.getAttribute('d') + hop1 + ' L' + bs.x + ' ' + bs.y + b.getAttribute('d').replace(/^M[\d.\s-]+/, ' ') + hop2);
+	var h1 = mk('M' + se.x + ' ' + se.y + hop1), Lh1 = h1.getTotalLength(); svg.removeChild(h1);
 	var L = track.getTotalLength();
-	[s, b].forEach(function (p) { var l = p.getTotalLength(); p.style.strokeDasharray = l + ' ' + l; p.style.strokeDashoffset = l; });
+	s.style.strokeDasharray = b.style.strokeDasharray = '999 999';
+	s.style.strokeDashoffset = 999; b.style.strokeDashoffset = 999; s.style.visibility = b.style.visibility = 'hidden';
+	glyphs.setAttribute('mask', 'url(#sb-mask)');
 	var place = function (len) { var pt = track.getPointAtLength(len); dot.setAttribute('cx', pt.x); dot.setAttribute('cy', pt.y); };
 	place(0);
 	svg.classList.add('is-drawing');
@@ -189,10 +192,11 @@
 		if (t0 === null) t0 = now;
 		var k = Math.min((now - t0) / dur, 1), len = ease(k) * L;
 		place(len);
-		s.style.strokeDashoffset = Ls - Math.min(len, Ls);
-		b.style.strokeDashoffset = Lb - Math.max(0, Math.min(len - Ls - Lh1, Lb));
+		s.style.strokeDasharray = Math.min(len, Ls) + ' 999'; s.style.strokeDashoffset = 0;
+		var lb = Math.max(0, Math.min(len - Ls - Lh1, Lb)); b.style.strokeDasharray = lb + ' 999'; b.style.strokeDashoffset = 0; b.style.visibility = lb > 0 ? 'visible' : 'hidden';
+		s.style.visibility = len > 0 ? 'visible' : 'hidden';
 		if (k < 1) requestAnimationFrame(frame);
-		else { dot.setAttribute('cx', 49.5); dot.setAttribute('cy', 31); svg.classList.remove('is-drawing'); }
+		else { dot.setAttribute('cx', fx); dot.setAttribute('cy', fy); glyphs.removeAttribute('mask'); svg.classList.remove('is-drawing'); }
 	}
 	setTimeout(function () { requestAnimationFrame(frame); }, 350);
 })();
