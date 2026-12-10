@@ -164,3 +164,35 @@
 		btn.addEventListener('pointerleave', function () { btn.style.transform = ''; });
 	});
 })();
+
+/* Logo: the orange dot draws S, then B, then lands in its spot */
+(function () {
+	var svg = document.querySelector('.sb-logo');
+	if (!svg || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+	var s = svg.querySelector('.sb-s'), b = svg.querySelector('.sb-b'), dot = svg.querySelector('.sb-dot');
+	var NS = 'http://www.w3.org/2000/svg';
+	var hop1 = ' C8 44 20 44 26 34', hop2 = ' C32 46 46 46 49.5 31';
+	var track = document.createElementNS(NS, 'path');
+	track.setAttribute('d', s.getAttribute('d') + hop1 + b.getAttribute('d').replace(/^M[\d.\s]+/, '') + hop2);
+	track.style.display = 'none';
+	svg.appendChild(track);
+	var seg = function (d) { var p = document.createElementNS(NS, 'path'); p.setAttribute('d', d); svg.appendChild(p); var l = p.getTotalLength(); svg.removeChild(p); return l; };
+	var Ls = s.getTotalLength(), Lb = b.getTotalLength(), Lh1 = seg('M2 29.5' + hop1);
+	var L = track.getTotalLength();
+	[s, b].forEach(function (p) { var l = p.getTotalLength(); p.style.strokeDasharray = l + ' ' + l; p.style.strokeDashoffset = l; });
+	var place = function (len) { var pt = track.getPointAtLength(len); dot.setAttribute('cx', pt.x); dot.setAttribute('cy', pt.y); };
+	place(0);
+	svg.classList.add('is-drawing');
+	var dur = 2200, t0 = null;
+	var ease = function (x) { return x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; };
+	function frame(now) {
+		if (t0 === null) t0 = now;
+		var k = Math.min((now - t0) / dur, 1), len = ease(k) * L;
+		place(len);
+		s.style.strokeDashoffset = Ls - Math.min(len, Ls);
+		b.style.strokeDashoffset = Lb - Math.max(0, Math.min(len - Ls - Lh1, Lb));
+		if (k < 1) requestAnimationFrame(frame);
+		else { dot.setAttribute('cx', 49.5); dot.setAttribute('cy', 31); svg.classList.remove('is-drawing'); }
+	}
+	setTimeout(function () { requestAnimationFrame(frame); }, 350);
+})();
